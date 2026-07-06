@@ -32,7 +32,7 @@ const publications: Array<{
     title: 'Platform for Realizing Social Gaming -How to Develop Attractive Games for 1 Billion Users-',
     authors: 'Yuki Matsukura, Hideki Tanaka, Masaki Fujimoto',
     description: 'Technical Committee on Natural Language Understanding and Models of Communication (NLC) 2012',
-    link: 'http://www.ieice.org/ken/program/index.php?tgs_regid=7b51ac8a2255b64211deee115de18aa9001df9945f52808b72e33513fedb8ef3&tgid=IEICE-NLC&lang=',
+    link: 'https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201202246900372066',
   },
 ]
 
@@ -116,72 +116,13 @@ const links: Array<{
     description: 'Photo portfolio on 500px platform.',
   },
 ]
-
-const workHistory: Array<{
-  period: string
-  company: string
-  position: string
-  current?: boolean
-}> = [
-  {
-    period: '2001/4 - 2001/8',
-    company: 'COM Corp',
-    position: 'System management department',
-  },
-  {
-    period: '2001/9 - 2002/4',
-    company: 'CNS guide 2002',
-    position: 'Editor',
-  },
-  {
-    period: '2002/4 - 2003/3',
-    company: 'SFC Data Science Lab',
-    position: 'Sub-administrator',
-  },
-  {
-    period: '2002/4 - 2002/9',
-    company: 'Clair Inc.',
-    position: 'System developer',
-  },
-  {
-    period: '2002/4 - 2005/9',
-    company: 'Marue Corp.',
-    position: 'Consultant, System Management',
-  },
-  {
-    period: '2003/4 - 2004/3',
-    company: 'CNS guide 2004',
-    position: 'Chief editor',
-  },
-  {
-    period: '2003/4 - 2005/4',
-    company: 'SFC Data Science Lab',
-    position: 'Administrator',
-  },
-  {
-    period: '2006/4 - 2009/3',
-    company: 'E-commerce ASP Company',
-    position: 'System Architect',
-  },
-  {
-    period: '2009/4 - 2011/1',
-    company: 'Coach United',
-    position: 'Chief Engineer',
-  },
-  {
-    period: '2011/2 - Present',
-    company: 'GREE, Inc.',
-    position: 'Senior Engineer / Manager',
-    current: true,
-  },
-]
 ---
 
 <Layout
   lang="en"
   path="/ht/"
   title="Yuki Matsukura | Yuki Matsukura"
-  description="Profile of Yuki Matsukura (松倉 友樹), Keio University Faculty of Environmental Information, Hide Tokuda Lab, with publications, presentations, term projects and work history."
+  description="Profile of Yuki Matsukura (松倉 友樹), Keio University Faculty of Environmental Information, Hide Tokuda Lab, with publications, presentations and term projects."
 >
   <!-- Hero Section -->
   <div class="bg-gradient-to-r from-primary to-secondary text-primary-content py-20">
@@ -358,33 +299,6 @@ const workHistory: Array<{
             </div>
           </a>
         ))}
-      </div>
-    </section>
-
-    <!-- Work History Section -->
-    <section class="mb-16">
-      <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
-        <Icon name="heroicons:briefcase" class="h-10 w-10 text-primary" />
-        Work History
-      </h2>
-      <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-          <ul class="timeline timeline-vertical">
-            {workHistory.map((work, idx) => (
-              <li>
-                {idx > 0 && <hr class="bg-primary" />}
-                <div class="timeline-start">{work.period}</div>
-                <div class="timeline-middle">
-                  <Icon name="heroicons:check-circle" class={`w-5 h-5 ${work.current ? 'text-secondary' : 'text-primary'}`} />
-                </div>
-                <div class="timeline-end timeline-box">
-                  <strong>{work.company}</strong> - {work.position}
-                </div>
-                {idx < workHistory.length - 1 && <hr class="bg-primary" />}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
 
