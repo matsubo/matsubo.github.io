@@ -3,6 +3,7 @@
 このワークフローは、日本語翻訳ファイルからYuki Matsukuraのプロフィール情報を抽出し、llms.txtファイルを生成します。
 
 ## 目的
+
 トップページの内容が更新された際に、最新の情報でllms.txtを再生成する。
 
 ## 実行手順
@@ -24,41 +25,30 @@
 
 3. **llms.txt生成**
    以下の構造でファイルを生成:
-   
+
    ```
    # Yuki Matsukura (松倉 友樹)
-   
-   ## Overview
+      ## Overview
    - 基本プロフィール
-   
-   ## Current Position
+      ## Current Position
    - 現職情報
-   
-   ## Education
+      ## Education
    - 学歴
-   
-   ## Professional Experience
+      ## Professional Experience
    - 職務経歴（時系列順）
-   
-   ## Technical Skills
+      ## Technical Skills
    - スキルレベル別に分類
-   
-   ## Personality & Work Style
+      ## Personality & Work Style
    - MBTI、強み
-   
-   ## Research & Publications
+      ## Research & Publications
    - 論文、登壇、執筆
-   
-   ## Hobbies & Personal Interests
+      ## Hobbies & Personal Interests
    - トライアスロン、資格
-   
-   ## Notable Projects
+      ## Notable Projects
    - AI Tools、API Services、過去のプロジェクト
-   
-   ## Contact & Social Media
+      ## Contact & Social Media
    - SNS、ブログ、連絡先
-   
-   ## Philosophy
+      ## Philosophy
    - 座右の銘
    ```
 
@@ -66,12 +56,14 @@
    - `public` ディレクトリに `llms.txt` として保存
 
 ## 注意事項
+
 - 翻訳ファイルの構造が変更された場合、このワークフローも更新が必要
 - 技術スキルのレベル（パーセンテージ）は `skills.mainSkills` 配列から取得
 - プロジェクト情報は詳細な説明も含めること
 - 連絡先情報はREADME.mdとも整合性を保つこと
 
 ## 実行タイミング
+
 - トップページの内容を更新した後
 - 新しいプロジェクトや実績を追加した後
 - 職務経歴や技術スキルを更新した後

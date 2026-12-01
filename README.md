@@ -20,6 +20,7 @@ Personal portfolio website built with **Next.js 15** featuring a bold **Neo-Brut
 ## ✨ Features
 
 ### Core Functionality
+
 - ✅ Multi-language support (English/Japanese)
 - ✅ Dark/Light theme switching with semantic color tokens
 - ✅ SEO optimized (Meta tags, OGP, Twitter Cards)
@@ -30,6 +31,7 @@ Personal portfolio website built with **Next.js 15** featuring a bold **Neo-Brut
 - ✅ Accessibility (A11y) compliant
 
 ### Design System
+
 - 🎨 Neo-Brutalist Editorial aesthetic
 - 🎭 Custom font stack (Manrope, Crimson Pro, JetBrains Mono)
 - 🌈 OKLCH color space with semantic theming
@@ -39,6 +41,7 @@ Personal portfolio website built with **Next.js 15** featuring a bold **Neo-Brut
 - 🎯 Enhanced card hover states with dramatic shadows
 
 ### Content Sections
+
 - 🤖 AI-Powered Tools showcase
 - 📱 Progressive Web Apps (PWA) collection
 - 🔌 API Services
@@ -149,6 +152,7 @@ The site supports English (default) and Japanese. Language files are located in 
 ## 👤 Author
 
 **Yuki Matsukura**
+
 - GitHub: [@matsubo](https://github.com/matsubo)
 - LinkedIn: [yukimatsukura](https://www.linkedin.com/in/yukimatsukura/)
 - X (Twitter): [@matsubokkuri](https://x.com/matsubokkuri)
