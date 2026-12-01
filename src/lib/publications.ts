@@ -29,7 +29,10 @@ function tag(item: string, name: string): string | undefined {
   return match[1] ?? decodeEntities(match[2])
 }
 
-/** Extract items from an RSS 2.0 document. Items missing a title, link, or valid pubDate are skipped. */
+/**
+ * Extract items from an RSS 2.0 document. Items missing a title, an absolute http(s) link, or a valid
+ * pubDate are skipped, so every returned URL is safe to parse and to render as an href.
+ */
 export function parseFeed(xml: string, source: PublicationSource): Publication[] {
   return xml
     .split('<item>')
@@ -38,7 +41,7 @@ export function parseFeed(xml: string, source: PublicationSource): Publication[]
       const title = tag(item, 'title')?.trim()
       const url = tag(item, 'link')?.trim()
       const pubDate = tag(item, 'pubDate')
-      if (!title || !url || !pubDate) return []
+      if (!title || !url || !pubDate || !/^https?:\/\//.test(url) || !URL.canParse(url)) return []
       const parsed = new Date(pubDate)
       if (Number.isNaN(parsed.getTime())) return []
       return [{ title, url, source, date: parsed.toISOString().slice(0, 10) }]

@@ -15,12 +15,15 @@ describe('parseFeed', () => {
     ])
   })
 
-  it('skips items without a title, link, or parseable date and ignores the channel title', () => {
+  it('skips items without a title, a usable link, or a parseable date and ignores the channel title', () => {
     const xml = rss(`
       <item><link>https://x/1</link><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>
       <item><title>No link</title><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>
       <item><title>Bad date</title><link>https://x/3</link><pubDate>someday</pubDate></item>
-      <item><title>No date</title><link>https://x/4</link></item>`)
+      <item><title>No date</title><link>https://x/4</link></item>
+      <item><title>Relative link</title><link>/posts/5</link><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>
+      <item><title>Script link</title><link>javascript:alert(1)</link><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>
+      <item><title>Malformed host</title><link>https://exa mple.com/7</link><pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate></item>`)
 
     expect(parseFeed(xml, 'blog')).toEqual([])
   })

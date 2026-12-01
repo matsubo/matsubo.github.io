@@ -36,7 +36,10 @@ const OUTPUT = new URL('../src/data/publications.json', import.meta.url)
 async function fetchFeed({ source, url }: (typeof FEEDS)[number]): Promise<Publication[]> {
   const response = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15_000) })
   if (!response.ok) throw new Error(`${url} responded ${response.status}`)
-  return parseFeed(await response.text(), source)
+  const items = parseFeed(await response.text(), source)
+  // A 200 with nothing parseable (bot challenge page, feed format change) must not wipe that source's posts.
+  if (items.length === 0) throw new Error(`${url} returned no parseable items`)
+  return items
 }
 
 let items: Publication[]
