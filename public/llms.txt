@@ -30,6 +30,9 @@ Yuki Matsukura is a CTO and software engineer with over 20 years of experience b
 - Built and launched the platform from scratch in 3 months
 - Managed engineering team and technical architecture decisions
 
+### Business Breakthrough University (BBT University) - Part-time Lecturer (2011 - 2014)
+- Courses: Applied Website Design, Independent Research
+
 ### GREE Inc. - Manager (2011 - 2013)
 - Managed development of in-house social gaming platform
 - Presented at CEDEC 2012 on social gaming platform strategy
