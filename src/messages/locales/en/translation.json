@@ -306,6 +306,13 @@
       "toeic": "TOEIC: 875"
     }
   },
+  "publications": {
+    "title": "Publications",
+    "subtitle": "Articles on Zenn and my blog. The latest posts are pulled from their feeds each time the site is built.",
+    "featured": "Featured articles",
+    "latest": "Latest posts",
+    "sources": { "zenn": "Zenn", "blog": "Blog" }
+  },
   "archive": {
     "title": "Archive",
     "university": {

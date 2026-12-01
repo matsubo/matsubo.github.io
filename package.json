@@ -12,7 +12,8 @@
   ],
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bun run fetch:publications && astro build",
+    "fetch:publications": "bun scripts/fetch-publications.ts",
     "preview": "astro preview",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",

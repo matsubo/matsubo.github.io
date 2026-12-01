@@ -73,7 +73,8 @@ describe('outbound links', () => {
 
   it.each(RETIRED_HOSTS)('no link points at retired host %s', host => {
     const offenders = files
-      .filter(file => readFileSync(file, 'utf8').includes(host))
+      // Match the host as a URL authority: prose may name the old site (e.g. a post announcing the merge).
+      .filter(file => readFileSync(file, 'utf8').includes(`//${host}`))
       .map(file => path.relative(root, file))
     expect(offenders, `files still referencing ${host}`).toEqual([])
   })

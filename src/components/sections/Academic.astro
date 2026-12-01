@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components'
 import SectionHeader from '@/components/SectionHeader.astro'
+import { writing } from '@/data/writing'
 import { type Locale, useTranslations } from '../../i18n/utils'
 
 interface Props {
@@ -20,14 +21,6 @@ const presentations = [
   { key: 'cedec', href: 'https://gigazine.net/news/20120829-gree-strategy-cedec2012/' },
   { key: 'codezine', href: 'https://codezine.jp/article/detail/5858' },
   { key: 'greeLabs', href: 'https://labs.gree.jp/blog/2011/04/3282/' },
-]
-
-const writing = [
-  { key: 'pointSystem', href: 'https://zenn.dev/matsubokkuri/articles/point-system-with-expiration' },
-  { key: 'bunshin', href: 'https://zenn.dev/minedia/articles/2026-05-25-ai-consumer-panel-digital-twin' },
-  { key: 'realtimeInterviewer', href: 'https://zenn.dev/minedia/articles/realtime-model-ai-moderator' },
-  { key: 'coolify', href: 'https://zenn.dev/matsubokkuri/articles/2026-03-13-coolify-why-self-hosted-paas' },
-  { key: 'wpToAstro', href: 'https://blog.teraren.com/posts/wordpress-to-astro-migration/' },
 ]
 
 const patents = [

@@ -1,0 +1,66 @@
+{
+  "featured": [
+    {
+      "title": "🏔️ 17万9千座の山頂データをサブ10msで検索できるPWAをClaude Codeだけで作った話",
+      "url": "https://zenn.dev/matsubokkuri/articles/sota-peak-finder",
+      "source": "zenn",
+      "date": "2026-02-26"
+    },
+    {
+      "title": "Claude Opus 4.6 + ブラウザ自動操作で2025年確定申告：CSV解析・仕訳生成・MoneyForward入力・e-Tax送信",
+      "url": "https://blog.teraren.com/posts/tax-return-with-ai-agent-2025/",
+      "source": "blog",
+      "date": "2026-03-17"
+    }
+  ],
+  "latest": [
+    {
+      "title": "Fastask（ファストアスク）不正アクセスまとめ：公表内容・通知メール・取得認証の扱い",
+      "url": "https://blog.teraren.com/posts/2026-11-15-fastask-unauthorized-access/",
+      "source": "blog",
+      "date": "2026-11-15"
+    },
+    {
+      "title": "Cloudflare Turnstileをすり抜けるフォーム営業を TypeSafe Jev で4択判定してスパム判定する(0.01円/通)",
+      "url": "https://zenn.dev/matsubokkuri/articles/2026-10-23-contact-form-spam-typesafe-jev",
+      "source": "zenn",
+      "date": "2026-10-24"
+    },
+    {
+      "title": "Coolify で運用していた個人サービス 10 個を、Kubernetes クラスタを構築して移行した話",
+      "url": "https://zenn.dev/matsubokkuri/articles/2026-10-18-home-dmz-k3s",
+      "source": "zenn",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Amex Bonvoyの無料宿泊券でウェスティンホテル横浜に宿泊。AIに聞いたアップグレードのコツ",
+      "url": "https://blog.teraren.com/posts/2026-09-10-amex-bonvoy-westin-yokohama/",
+      "source": "blog",
+      "date": "2026-09-10"
+    },
+    {
+      "title": "日記ブログ diary.teraren.com を blog.teraren.com に統合しました",
+      "url": "https://blog.teraren.com/posts/diary-merged-into-blog/",
+      "source": "blog",
+      "date": "2026-09-05"
+    },
+    {
+      "title": "社内Agent Skillsの構築、運用、改善サイクル。半年運用して作り直したプラクティス 🧰",
+      "url": "https://zenn.dev/minedia/articles/internal-agent-skills-lifecycle",
+      "source": "zenn",
+      "date": "2026-08-26"
+    },
+    {
+      "title": "ASINを書くだけ。Astro用のアフィリエイトカードプラグインを作りました 📦",
+      "url": "https://zenn.dev/matsubokkuri/articles/2026-08-26-astro-affiliate-card",
+      "source": "zenn",
+      "date": "2026-08-26"
+    },
+    {
+      "title": "パルダリウム2年3ヶ月の記録 | 8,000円の入門セットから売却まで",
+      "url": "https://blog.teraren.com/posts/2026-08-20-paludarium/",
+      "source": "blog",
+      "date": "2026-08-20"
+    }
+  ]
+}

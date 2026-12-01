@@ -306,6 +306,13 @@
       "toeic": "TOEIC: 875"
     }
   },
+  "publications": {
+    "title": "執筆記事",
+    "subtitle": "Zennとブログで公開している記事です。最新記事はサイトのビルドごとに各フィードから取り込みます。",
+    "featured": "代表記事",
+    "latest": "最新記事",
+    "sources": { "zenn": "Zenn", "blog": "ブログ" }
+  },
   "archive": {
     "title": "アーカイブ",
     "university": {
