@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!public", "!bun.lock"]
+    "includes": ["**", "!public", "!bun.lock", "!src/icons"]
   },
   "formatter": {
     "enabled": true,
