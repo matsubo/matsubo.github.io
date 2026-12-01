@@ -7,6 +7,19 @@
     "enabled": true,
     "schedule": ["before 9am on monday"]
   },
+  "ignorePaths": [
+    "public/**",
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**"
+  ],
   "packageRules": [
     {
       "description": "One weekly PR for routine npm bumps; majors stay separate so breaking changes are reviewed one at a time",
