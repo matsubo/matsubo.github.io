@@ -107,7 +107,7 @@ const pastProjects = [
       <p class="text-base-content/70 mb-6">{t('projects.aiTools.subtitle')}</p>
       <div class="grid md:grid-cols-2 gap-6">
         {aiTools.map((tool) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <figure>
               <Image src={tool.img} alt={tool.alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
             </figure>
@@ -116,7 +116,7 @@ const pastProjects = [
               <p class="text-sm text-secondary font-semibold">{t(`projects.aiTools.${tool.key}.subtitle`)}</p>
               <p class="text-base-content/80 whitespace-pre-line">{t(`projects.aiTools.${tool.key}.description`)}</p>
               <div class="card-actions justify-end mt-4">
-                <a href={tool.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <a href={tool.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   {t(`projects.aiTools.${tool.key}.button`)}
                 </a>
               </div>
@@ -132,7 +132,7 @@ const pastProjects = [
       <p class="text-base-content/70 mb-6">{t('projects.pwaApps.subtitle')}</p>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {pwaApps.map((app) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title text-lg">{t(`projects.pwaApps.${app.key}.title`)}</h4>
               <p class="text-sm text-secondary font-semibold">{t(`projects.pwaApps.${app.key}.subtitle`)}</p>
@@ -154,7 +154,7 @@ const pastProjects = [
       <p class="text-base-content/70 mb-6">{t('projects.apiServices.subtitle')}</p>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {apiServices.map((api) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title text-lg">{t(`projects.apiServices.${api.key}.title`)}</h4>
               <p class="text-sm text-secondary font-semibold">{t(`projects.apiServices.${api.key}.subtitle`)}</p>
@@ -180,7 +180,7 @@ const pastProjects = [
       <p class="text-base-content/70 mb-6">{t('projects.ossTools.subtitle')}</p>
       <div class="grid md:grid-cols-2 gap-6">
         {ossTools.map((tool) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title text-lg">{t(`projects.ossTools.${tool.key}.title`)}</h4>
               <p class="text-sm text-secondary font-semibold">{t(`projects.ossTools.${tool.key}.subtitle`)}</p>
@@ -202,7 +202,7 @@ const pastProjects = [
       <p class="text-base-content/70 mb-6">{t('projects.pastProjects.subtitle')}</p>
       <div class="grid md:grid-cols-2 gap-6">
         {pastProjects.map((proj) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <figure class="bg-base-300">
               {proj.img ? (
                 <Image src={proj.img} alt={proj.alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
@@ -214,9 +214,9 @@ const pastProjects = [
             </figure>
             <div class="card-body">
               <h4 class="card-title">{t(`projects.pastProjects.${proj.key}.title`)}</h4>
-              <div class="flex flex-wrap gap-2 text-xs mb-2">
-                <span class="badge badge-primary">{t(`projects.pastProjects.${proj.key}.period`)}</span>
-                <span class="badge badge-secondary">{t(`projects.pastProjects.${proj.key}.company`)}</span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs mb-2">
+                <span class="fm-chip">{t(`projects.pastProjects.${proj.key}.period`)}</span>
+                <span class="text-base-content/70">{t(`projects.pastProjects.${proj.key}.company`)}</span>
               </div>
               <p class="text-sm font-semibold text-accent">{t(`projects.pastProjects.${proj.key}.role`)}</p>
               <p class="text-sm text-base-content/80">{t(`projects.pastProjects.${proj.key}.description`)}</p>

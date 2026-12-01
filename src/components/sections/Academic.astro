@@ -47,13 +47,13 @@ const patents = [
       </h3>
       <div class="space-y-4">
         {papers.map((paper) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title">{t(`academic.papers.${paper.key}.title`)}</h4>
               <p class="text-sm text-base-content/70">{t(`academic.papers.${paper.key}.meta`)}</p>
               <p class="mt-2">{t(`academic.papers.${paper.key}.description`)}</p>
               <div class="card-actions mt-4">
-                <a href={paper.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <a href={paper.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   {t(`academic.papers.${paper.key}.button`)}
                 </a>
               </div>
@@ -70,13 +70,13 @@ const patents = [
       </h3>
       <div class="space-y-4">
         {presentations.map((item) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title">{t(`academic.presentations.${item.key}.title`)}</h4>
               <p class="text-sm text-base-content/70">{t(`academic.presentations.${item.key}.meta`)}</p>
               <p class="mt-2">{t(`academic.presentations.${item.key}.description`)}</p>
               <div class="card-actions mt-4">
-                <a href={item.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <a href={item.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   {t(`academic.presentations.${item.key}.button`)}
                 </a>
               </div>
@@ -94,13 +94,13 @@ const patents = [
       <p class="text-base-content/70 mb-6">{t('academic.writing.subtitle')}</p>
       <div class="space-y-4">
         {writing.map((item) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title">{t(`academic.writing.${item.key}.title`)}</h4>
               <p class="text-sm text-base-content/70">{t(`academic.writing.${item.key}.meta`)}</p>
               <p class="mt-2">{t(`academic.writing.${item.key}.description`)}</p>
               <div class="card-actions mt-4">
-                <a href={item.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <a href={item.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   {t(`academic.writing.${item.key}.button`)}
                 </a>
               </div>
@@ -117,13 +117,13 @@ const patents = [
       </h3>
       <div class="space-y-4">
         {patents.map((patent) => (
-          <div class="card fm-card card-hover-lift">
+          <div class="card fm-card">
             <div class="card-body">
               <h4 class="card-title">{t(`academic.patents.${patent.key}.title`)}</h4>
               <p class="text-sm text-base-content/70">{t(`academic.patents.${patent.key}.meta`)}</p>
               <p class="mt-2">{t(`academic.patents.${patent.key}.description`)}</p>
               <div class="card-actions mt-4">
-                <a href={patent.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <a href={patent.href} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
                   {t(`academic.patents.${patent.key}.button`)}
                 </a>
               </div>

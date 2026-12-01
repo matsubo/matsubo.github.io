@@ -127,8 +127,23 @@ h3 {
   border-radius: var(--radius-box);
 }
 
-.fm-card:hover {
+/* Only cards that are links react to hover; static cards stay still. */
+a.fm-card:hover {
   border-color: color-mix(in oklch, var(--color-primary) 40%, transparent);
+}
+
+/*
+ * daisyUI lets every <p> in .card-body grow, so in a stretched grid row the
+ * spare height lands between subtitle and description. Keep paragraphs at
+ * their natural height and push the actions to the bottom instead.
+ */
+.fm-card .card-body > p {
+  flex-grow: 0;
+}
+
+.fm-card .card-actions {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 /* Monospace bordered chip for metadata (periods, tags). */
