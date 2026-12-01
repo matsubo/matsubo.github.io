@@ -81,6 +81,14 @@ Yuki Matsukura is a CTO and software engineer with over 20 years of experience b
 - **CodeZine** - ORM Library Feature Comparison in PHP (April 15, 2011)
 - **GREE Labs Blog** - How to Make Mobile Sites Smartphone-Ready in 1 Hour (April 25, 2011, 2,221 Hatena Bookmarks - All-time #1)
 
+### Patents
+1. **Survey and Analysis Server and Program** (Japanese Patent No. 6755427, granted 2020, Minedia, Inc.; co-inventor)
+   - Purchase-information system that collects and analyzes panelists' email data to extract product purchase information and grant rewards
+   - URL: https://www.j-platpat.inpit.go.jp/c1801/PU/JP-6755427/15/ja
+2. **System, Method, and Program for Supporting Qualitative Research** (Japanese Patent No. 6676809, granted 2020, Minedia, Inc.; co-inventor)
+   - Supports efficient qualitative consumer research
+   - URL: https://www.j-platpat.inpit.go.jp/c1801/PU/JP-6676809/15/ja
+
 ## Writing & Publications
 - **Zenn**: 110+ technical articles published (personal account plus the Minedia publication)
 - **Technical Blog**: Tech blog at blog.teraren.com, running since 2003; now a static Astro site on Cloudflare Pages, with the former diary site (632 posts) reintegrated in August 2026

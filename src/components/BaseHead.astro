@@ -34,15 +34,29 @@ const jaHref = new URL(localizePath(path, 'ja'), Astro.site).href
   </>
 )}
 
-<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Yuki Matsukura" />
+<meta property="og:type" content={localized ? 'profile' : 'website'} />
+{localized && (
+  <>
+    <meta property="profile:first_name" content="Yuki" />
+    <meta property="profile:last_name" content="Matsukura" />
+    <meta property="profile:username" content="matsubo" />
+  </>
+)}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="960" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Yuki Matsukura" />
 <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+{localized && <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:site" content="@matsubokkuri" />
 <meta name="twitter:creator" content="@matsubokkuri" />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content="Yuki Matsukura" />

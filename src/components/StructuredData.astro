@@ -1,60 +1,88 @@
 ---
-const siteUrl = 'https://matsubo.github.io'
+import type { Locale } from '../i18n/utils'
+import { getLastUpdated } from '../lib/last-updated'
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Yuki Matsukura',
-  url: siteUrl,
-  image: 'https://github.com/matsubo.png',
-  jobTitle: 'CTO & Software Engineer',
-  worksFor: { '@type': 'Organization', name: 'Minedia, Inc.' },
-  alumniOf: [
-    { '@type': 'EducationalOrganization', name: 'Keio University', department: 'Shonan Fujisawa Campus' },
-    { '@type': 'EducationalOrganization', name: 'UCLA Extension' },
-  ],
-  sameAs: [
-    'https://github.com/matsubo',
-    'https://x.com/matsubokkuri',
-    'https://www.linkedin.com/in/yukimatsukura/',
-    'https://zenn.dev/matsubokkuri',
-    'https://blog.teraren.com/',
-  ],
-  knowsAbout: [
-    'Software Engineering',
-    'System Architecture',
-    'Ruby on Rails',
-    'React',
-    'Cloud Infrastructure',
-    'Team Leadership',
-    'Startup Technology',
-  ],
+interface Props {
+  lang: Locale
 }
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Yuki Matsukura - CTO & Software Engineer',
-  description: 'Experienced CTO and Software Engineer with 20+ years building scalable systems',
-  url: siteUrl,
-  author: { '@type': 'Person', name: 'Yuki Matsukura' },
-}
+const { lang } = Astro.props
+const siteUrl = 'https://matsubo.github.io/'
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href
+const personId = `${siteUrl}#person`
+const websiteId = `${siteUrl}#website`
 
-const profilePageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  name: 'Yuki Matsukura - CTO & Software Engineer',
-  description: 'Experienced CTO and Software Engineer with 20+ years building scalable systems',
-  url: siteUrl,
-  mainEntity: {
-    '@type': 'Person',
-    name: 'Yuki Matsukura',
-    jobTitle: 'CTO & Software Engineer',
-    worksFor: { '@type': 'Organization', name: 'Minedia, Inc.' },
-  },
-}
+const description =
+  lang === 'ja'
+    ? '株式会社MinediaのCTO。20年以上のソフトウェアエンジニアリング経験を持ち、LLM・データ活用・スケーラブルなシステムの設計開発を手がける。'
+    : 'CTO at Minedia, Inc. with 20+ years in software engineering, building LLM, data, and scalable web systems.'
 
-const schemas = [personSchema, websiteSchema, profilePageSchema]
+// One linked graph: the Person is defined once and referenced by @id, so
+// search engines and LLM crawlers resolve every node to the same entity.
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Yuki Matsukura',
+      alternateName: ['松倉 友樹', 'matsubokkuri'],
+      givenName: 'Yuki',
+      familyName: 'Matsukura',
+      url: siteUrl,
+      image: 'https://github.com/matsubo.png',
+      description,
+      jobTitle: 'CTO',
+      worksFor: { '@type': 'Organization', name: 'Minedia, Inc.', alternateName: '株式会社Minedia' },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Keio University',
+          alternateName: '慶應義塾大学',
+          department: { '@type': 'Organization', name: 'Shonan Fujisawa Campus (SFC)' },
+        },
+        { '@type': 'EducationalOrganization', name: 'UCLA Extension' },
+      ],
+      knowsLanguage: ['ja', 'en'],
+      knowsAbout: [
+        'Software Engineering',
+        'System Architecture',
+        'Large Language Models',
+        'Retrieval-Augmented Generation',
+        'Ruby on Rails',
+        'React',
+        'Cloud Infrastructure',
+        'Team Leadership',
+        'Startup Technology',
+      ],
+      sameAs: [
+        'https://github.com/matsubo',
+        'https://x.com/matsubokkuri',
+        'https://www.linkedin.com/in/yukimatsukura/',
+        'https://zenn.dev/matsubokkuri',
+        'https://blog.teraren.com/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: 'Yuki Matsukura',
+      url: siteUrl,
+      inLanguage: ['en', 'ja'],
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${pageUrl}#profile`,
+      url: pageUrl,
+      name: lang === 'ja' ? '松倉 友樹 プロフィール' : 'Yuki Matsukura profile',
+      inLanguage: lang,
+      isPartOf: { '@id': websiteId },
+      dateModified: getLastUpdated(),
+      mainEntity: { '@id': personId },
+    },
+  ],
+}
 ---
 
-{schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

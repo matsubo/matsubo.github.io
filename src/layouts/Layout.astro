@@ -38,7 +38,7 @@ const localized = !/^\/(rails|sfc|ht)(\/|$)/.test(path)
       })()
     </script>
     <BaseHead title={title} description={description} lang={lang} path={path} localized={localized} />
-    {localized && <StructuredData />}
+    {localized && <StructuredData lang={lang} />}
     <!-- Google Tag Manager -->
     <script is:inline>
       (function (w, d, s, l, i) {
