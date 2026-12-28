@@ -17,15 +17,18 @@ const ogImage = new URL('/og-image.png', Astro.site).href
 const enHref = new URL(localizePath(path, 'en'), Astro.site).href
 const jaHref = new URL(localizePath(path, 'ja'), Astro.site).href
 
-// Public Chrome origin trial token enabling WebMCP on https://matsubo.github.io; expires 2027-05-25.
-// Renew at https://developer.chrome.com/origintrials/#/trials/my
-const webMcpTrialToken =
-  'Av85O91zlod7V5Wg7P/65FWOHWy3AOB1K8og0j9BCQxRfymTSI7IYt0RMv8ItW5M+CLWFjKovTlKYg+AH1hOSwYAAABReyJvcmlnaW4iOiJodHRwczovL21hdHN1Ym8uZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MTEyMDMyMDB9'
+// Public origin trial tokens enabling WebMCP on https://matsubo.github.io, one per browser.
+const webMcpTrialTokens = [
+  // Chrome, expires 2027-05-25. Renew at https://developer.chrome.com/origintrials/#/trials/my
+  'Av85O91zlod7V5Wg7P/65FWOHWy3AOB1K8og0j9BCQxRfymTSI7IYt0RMv8ItW5M+CLWFjKovTlKYg+AH1hOSwYAAABReyJvcmlnaW4iOiJodHRwczovL21hdHN1Ym8uZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MTEyMDMyMDB9',
+  // Edge, expires 2027-02-11. Renew at https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a
+  'A5v0CuYH7P4F/31EaS0hJAVhcFZ+d/yCxFvYKqwiC9RvuzHu9wyd8k+mazOk5Uz+EIYMDjRbtvy6aAVWflxqtMoAAABReyJvcmlnaW4iOiJodHRwczovL21hdHN1Ym8uZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDIzMjU1Nzd9',
+]
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="origin-trial" content={webMcpTrialToken} />
+{webMcpTrialTokens.map((token) => <meta http-equiv="origin-trial" content={token} />)}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
