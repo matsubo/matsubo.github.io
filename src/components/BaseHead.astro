@@ -16,10 +16,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImage = new URL('/og-image.png', Astro.site).href
 const enHref = new URL(localizePath(path, 'en'), Astro.site).href
 const jaHref = new URL(localizePath(path, 'ja'), Astro.site).href
+
+// Public Chrome origin trial token enabling WebMCP on https://matsubo.github.io; expires 2027-05-25.
+// Renew at https://developer.chrome.com/origintrials/#/trials/my
+const webMcpTrialToken =
+  'Av85O91zlod7V5Wg7P/65FWOHWy3AOB1K8og0j9BCQxRfymTSI7IYt0RMv8ItW5M+CLWFjKovTlKYg+AH1hOSwYAAABReyJvcmlnaW4iOiJodHRwczovL21hdHN1Ym8uZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MTEyMDMyMDB9'
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="origin-trial" content={webMcpTrialToken} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
