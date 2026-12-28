@@ -27,12 +27,6 @@
       "date": "2026-10-24"
     },
     {
-      "title": "Coolify で運用していた個人サービス 10 個を、Kubernetes クラスタを構築して移行した話",
-      "url": "https://zenn.dev/matsubokkuri/articles/2026-10-18-home-dmz-k3s",
-      "source": "zenn",
-      "date": "2026-10-19"
-    },
-    {
       "title": "Amex Bonvoyの無料宿泊券でウェスティンホテル横浜に宿泊。AIに聞いたアップグレードのコツ",
       "url": "https://blog.teraren.com/posts/2026-09-10-amex-bonvoy-westin-yokohama/",
       "source": "blog",

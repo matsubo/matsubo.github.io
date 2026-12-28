@@ -111,6 +111,16 @@ describe('WebMCP tool data is published for every page language', () => {
   })
 })
 
+describe('security credentials are published on both home pages', () => {
+  it.each(['index.html', 'ja/index.html'])('%s mentions ISMS and PCI DSS and links the DMZ article once', page => {
+    const html = readFileSync(path.join(dist, page), 'utf8')
+    const items = [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1])
+    expect(items.some(i => i.includes('ISO/IEC 27001'))).toBe(true)
+    expect(items.some(i => i.includes('PCI DSS'))).toBe(true)
+    expect(html.split('href="https://zenn.dev/matsubokkuri/articles/2026-10-18-home-dmz-k3s"')).toHaveLength(2)
+  })
+})
+
 describe('internal links and assets resolve to a built file', () => {
   const htmlFiles = existsSync(dist) ? walkHtml(dist) : []
 

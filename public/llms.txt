@@ -20,6 +20,7 @@ Yuki Matsukura is a CTO and software engineer with over 20 years of experience b
 ## Professional Experience
 
 ### Minedia Inc. - CTO (2018 - Present)
+- Responsible for the systems side of the company's ISMS (ISO/IEC 27001) certification (2024)
 - Leading technology strategy and development for data technology startup
 - Raised approximately ¥500M in funding
 - Published research on regional EC data analysis (Springer, 2023)
@@ -28,6 +29,7 @@ Yuki Matsukura is a CTO and software engineer with over 20 years of experience b
 ### Metaps Inc. - Manager (2014 - 2018)
 - Led development of SPIKE - a revolutionary zero-fee payment service
 - Built and launched the platform from scratch in 3 months
+- Worked on bringing the payment system into compliance with PCI DSS
 - Managed engineering team and technical architecture decisions
 
 ### Business Breakthrough University (BBT University) - Part-time Lecturer (2011 - 2014)
@@ -222,7 +224,7 @@ All APIs provide high-performance Japanese data services with modern REST & Grap
 #### SPIKE - Zero-Fee Payment Service (2014-2015)
 - **Company**: Metaps, Inc.
 - **Role**: Lead Engineer
-- **Description**: Built from scratch in 3 months. Revolutionary zero-fee payment platform with PCI DSS compliance
+- **Description**: Built from scratch in 3 months. Revolutionary zero-fee payment platform built to meet PCI DSS requirements
 - **Tech Stack**: Ruby on Rails, MySQL, Redis, AWS, Payment API Integration
 
 #### GREE Smartphone Adaptation (2011)

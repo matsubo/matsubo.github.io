@@ -8,7 +8,7 @@
   "about": {
     "title": "About Me",
     "paragraph1": "I'm a software engineer with over 20 years of experience building scalable systems and innovative solutions. Currently serving as CTO at Minedia, a data technology startup where we raised approximately ¥500M in funding. My career has spanned multiple high-growth companies including Metaps, where I led the development of SPIKE (a zero-fee payment service), and GREE, where I managed social gaming platform development.",
-    "paragraph2": "I hold a degree from Keio University Shonan Fujisawa Campus (2005) and studied at UCLA Extension (2006). My approach combines deep technical expertise with strategic thinking, enabling me to build systems that drive business growth while maintaining high engineering standards."
+    "paragraph2": "I hold a degree from Keio University Shonan Fujisawa Campus (2005) and studied at UCLA Extension (2006). My approach combines deep technical expertise with strategic thinking, enabling me to build systems that drive business growth while maintaining high engineering standards. On the security side, I was responsible for the systems side of Minedia's ISMS (ISO/IEC 27001) certification, and at Metaps I worked on bringing the payment system into compliance with PCI DSS."
   },
   "personality": {
     "title": "Personality & Work Style",
@@ -107,6 +107,12 @@
         "description": "Architecture of an AI moderator that conducts qualitative interviews over LiveKit with a speech-to-speech Realtime model, bringing latency under 100 ms. Function Calling lets the agent show stimulus images and check the remaining time on its own; the article compares models and costs, about $9–15 per 30-minute interview.",
         "button": "Read article"
       },
+      "homeDmz": {
+        "title": "Moving Public Services to a Four-Node k3s Cluster in an Isolated DMZ",
+        "meta": "Zenn • October 2026",
+        "description": "A home infrastructure redesign that assumes a public server will be compromised. The physically separate DMZ has no permitted connections into the home LAN; backups and monitoring are pulled from the LAN side. Ingress, database, and storage are redundant, and the impact was measured by stopping each node in turn.",
+        "button": "Read article"
+      },
       "coolify": {
         "title": "Coolify Self-Hosting Series (8 parts)",
         "meta": "Zenn • March – April 2026",
@@ -145,6 +151,7 @@
       "items": [
         "Leading technology strategy and development for data technology startup",
         "Raised approximately ¥500M in funding",
+        "Responsible for the systems side of the company's ISMS (ISO/IEC 27001) certification (2024)",
         "Published research on regional EC data analysis (Springer, 2023)",
         "Built and scaled engineering team to support business growth"
       ]
@@ -156,6 +163,7 @@
       "items": [
         "Led development of SPIKE - a revolutionary zero-fee payment service",
         "Built and launched the platform from scratch in 3 months",
+        "Worked on bringing the payment system into compliance with PCI DSS",
         "Managed engineering team and technical architecture decisions"
       ]
     },
@@ -542,7 +550,7 @@
         "company": "Metaps, Inc.",
         "period": "2014 - 2015",
         "role": "Lead Engineer",
-        "description": "Developed and launched from scratch in 3 months an innovative service with zero payment fees. Built a payment platform for EC businesses supporting credit cards, bank transfers, and convenience store payments. Achieved security measures and PCI DSS compliance.",
+        "description": "Developed and launched from scratch in 3 months an innovative service with zero payment fees. Built a payment platform for EC businesses supporting credit cards, bank transfers, and convenience store payments. Built to meet PCI DSS requirements.",
         "tech": "Ruby on Rails, MySQL, Redis, AWS, Payment API Integration"
       },
       "gree": {
