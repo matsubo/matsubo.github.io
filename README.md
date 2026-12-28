@@ -25,6 +25,7 @@ Personal portfolio website built with **Next.js 15** featuring a bold **Neo-Brut
 - ✅ Dark/Light theme switching with semantic color tokens
 - ✅ SEO optimized (Meta tags, OGP, Twitter Cards)
 - ✅ Structured data (JSON-LD)
+- ✅ WebMCP tools for AI agents (`get_profile`, `list_projects`, `list_articles`, `set_theme`)
 - ✅ Sitemap & Robots.txt generation
 - ✅ Google Tag Manager integration
 - ✅ Fully responsive design

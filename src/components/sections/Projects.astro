@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import SectionHeader from '@/components/SectionHeader.astro'
+import { aiTools, apiServices, ossTools, pastProjects, pwaApps } from '@/data/projects'
 import { type Locale, useTranslations } from '../../i18n/utils'
 
 import aiModeratorImg from '../../images/projects/ai-moderator.png'
@@ -24,74 +25,24 @@ interface Props {
 const { lang } = Astro.props
 const t = useTranslations(lang)
 
-const aiTools = [
-  { key: 'moderator', img: aiModeratorImg, alt: 'AI Moderator', href: 'https://ai-moderator.teraren.com/' },
-  { key: 'triathlon', img: aiTriathlonImg, alt: 'AI TRI+', href: 'https://ai-triathlon-result.teraren.com/' },
-  {
-    key: 'meetingRecorder',
-    img: meetingRecorderImg,
-    alt: t('projects.aiTools.meetingRecorder.title'),
-    href: 'https://zenn.dev/minedia/articles/meeting-recorder-esp32',
-  },
-]
+const aiToolImages = {
+  moderator: { img: aiModeratorImg, alt: 'AI Moderator' },
+  triathlon: { img: aiTriathlonImg, alt: 'AI TRI+' },
+  meetingRecorder: { img: meetingRecorderImg, alt: t('projects.aiTools.meetingRecorder.title') },
+}
 
-const pwaApps = [
-  { key: 'sotaPeakFinder', href: 'https://matsubo.github.io/sota-peak-finder/' },
-  { key: 'offlineQth', href: 'https://matsubo.github.io/offline-qth/' },
-  { key: 'marathonPace', href: 'https://matsubo.github.io/marathon-pace/' },
-]
-
-const apiServices = [
-  { key: 'postcode', href: 'https://postcode.teraren.com/' },
-  { key: 'bank', href: 'https://bank.teraren.com/' },
-  { key: 'corporation', href: 'https://corporation.teraren.com/' },
-  { key: 'train', href: 'https://train.teraren.com/' },
-  { key: 'school', href: 'https://school.teraren.com/' },
-  { key: 'dam', href: 'https://dam.teraren.com/' },
-  { key: 'seireki', href: 'https://seireki.teraren.com/' },
-  { key: 'inkan', href: 'https://inkan.teraren.com/' },
-]
-
-const ossTools = [
-  { key: 'voiceMemoStt', href: 'https://github.com/matsubo/voice-memo-stt' },
-  { key: 'claudeCodeMaxUsage', href: 'https://github.com/matsubo/claude-code-max-usage' },
-  { key: 'astroAffiliateCard', href: 'https://github.com/matsubo/astro-affiliate-card' },
-  { key: 'roomAirMonitor', href: 'https://github.com/matsubo/room-air-monitor' },
-]
-
-const pastProjects = [
-  { key: 'mineds', img: minedsImg, alt: 'Mineds', links: [{ href: 'site', label: 'siteLabel' }] },
-  { key: 'gas', img: gasPlatformImg, alt: 'City Gas Retail Platform', links: [] },
-  { key: 'recall', img: recallSystemImg, alt: 'Product Recall System', links: [] },
-  { key: 'spike', img: spikeImg, alt: 'SPIKE Payment Service', links: [] },
-  {
-    key: 'gree',
-    img: greeSmartphoneImg,
-    alt: 'GREE Smartphone Adaptation',
-    links: [
-      { href: 'blog', label: 'blogLabel' },
-      { href: 'hatena', label: 'hatenaLabel' },
-    ],
-  },
-  { key: 'cyta', img: cytaImg, alt: 'Cyta.jp Learning Platform', links: [] },
-  { key: 'teraren', img: terarenImg, alt: 'teraren.com Rental Server', links: [] },
-  {
-    key: 'emoji',
-    img: emojiSpriteImg,
-    alt: 'Emoji Sprite OSS Library',
-    links: [{ href: 'github', label: 'githubLabel' }],
-  },
-  {
-    key: 'covid19',
-    img: covid19DailyImg,
-    alt: 'COVID-19 Case Visualization System',
-    links: [
-      { href: 'site', label: 'siteLabel' },
-      { href: 'github', label: 'githubLabel' },
-    ],
-  },
-  { key: 'sfcCns', img: null, alt: '', links: [{ href: 'site', label: 'siteLabel' }] },
-]
+const pastProjectImages = {
+  mineds: { img: minedsImg, alt: 'Mineds' },
+  gas: { img: gasPlatformImg, alt: 'City Gas Retail Platform' },
+  recall: { img: recallSystemImg, alt: 'Product Recall System' },
+  spike: { img: spikeImg, alt: 'SPIKE Payment Service' },
+  gree: { img: greeSmartphoneImg, alt: 'GREE Smartphone Adaptation' },
+  cyta: { img: cytaImg, alt: 'Cyta.jp Learning Platform' },
+  teraren: { img: terarenImg, alt: 'teraren.com Rental Server' },
+  emoji: { img: emojiSpriteImg, alt: 'Emoji Sprite OSS Library' },
+  covid19: { img: covid19DailyImg, alt: 'COVID-19 Case Visualization System' },
+  sfcCns: null,
+}
 ---
 
 <section class="py-20 md:py-24 px-4 bg-base-200">
@@ -109,7 +60,7 @@ const pastProjects = [
         {aiTools.map((tool) => (
           <div class="card fm-card">
             <figure>
-              <Image src={tool.img} alt={tool.alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
+              <Image src={aiToolImages[tool.key].img} alt={aiToolImages[tool.key].alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
             </figure>
             <div class="card-body">
               <h4 class="card-title">{t(`projects.aiTools.${tool.key}.title`)}</h4>
@@ -201,11 +152,11 @@ const pastProjects = [
       <h3 class="text-2xl font-semibold mb-2">{t('projects.pastProjects.title')}</h3>
       <p class="text-base-content/70 mb-6">{t('projects.pastProjects.subtitle')}</p>
       <div class="grid md:grid-cols-2 gap-6">
-        {pastProjects.map((proj) => (
+        {pastProjects.map((proj) => ({ ...proj, image: pastProjectImages[proj.key] })).map((proj) => (
           <div class="card fm-card">
             <figure class="bg-base-300">
-              {proj.img ? (
-                <Image src={proj.img} alt={proj.alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
+              {proj.image ? (
+                <Image src={proj.image.img} alt={proj.image.alt} class="w-full h-48 object-cover brightness-75 hover:brightness-100 transition-all duration-300" />
               ) : (
                 <div class="w-full h-48 flex items-center justify-center bg-gradient-to-br from-primary to-secondary">
                   <span class="text-white text-6xl">📚</span>
@@ -227,12 +178,12 @@ const pastProjects = [
                 <div class="card-actions justify-end mt-4">
                   {proj.links.map((link) => (
                     <a
-                      href={t(`projects.pastProjects.${proj.key}.links.${link.href}`)}
+                      href={t(`projects.pastProjects.${proj.key}.links.${link}`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="btn btn-outline btn-sm"
                     >
-                      {t(`projects.pastProjects.${proj.key}.links.${link.label}`)}
+                      {t(`projects.pastProjects.${proj.key}.links.${link}Label`)}
                     </a>
                   ))}
                 </div>

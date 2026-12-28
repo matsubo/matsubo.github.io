@@ -70,5 +70,20 @@ const localized = !/^\/(rails|sfc|ht)(\/|$)/.test(path)
     </main>
 
     <Footer lang={lang} path={path} localized={localized} />
+
+    <!-- Expose site content and the theme switch to AI agents (WebMCP). -->
+    <script>
+      import { createSiteTools, registerTools, type SiteData, type WebMcpHost } from '../lib/webmcp'
+
+      const tools = createSiteTools({
+        loadData: async signal => {
+          const response = await fetch(`/webmcp/${document.documentElement.lang}.json`, { signal })
+          if (!response.ok) throw new Error(`Site data unavailable (HTTP ${response.status})`)
+          return (await response.json()) as SiteData
+        },
+        themeToggle: document.querySelector<HTMLInputElement>('#theme-toggle'),
+      })
+      registerTools(window as WebMcpHost, tools)
+    </script>
   </body>
 </html>

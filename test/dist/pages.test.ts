@@ -99,6 +99,18 @@ describe('translations resolve on the built home pages', () => {
   })
 })
 
+describe('WebMCP tool data is published for every page language', () => {
+  // The tools fetch /webmcp/<html lang>.json at call time, which the href/src link check cannot see.
+  it.each(EXPECTED_ROUTES)('%s has site data for its language', route => {
+    const html = readFileSync(path.join(dist, route.replace(/^\//, ''), 'index.html'), 'utf8')
+    const lang = /<html lang="([^"]+)"/.exec(html)?.[1]
+    const data = JSON.parse(readFileSync(path.join(dist, 'webmcp', `${lang}.json`), 'utf8'))
+    expect(data.profile.name).toBeTruthy()
+    expect(data.projects.length).toBeGreaterThan(0)
+    expect(data.articles.length).toBeGreaterThan(0)
+  })
+})
+
 describe('internal links and assets resolve to a built file', () => {
   const htmlFiles = existsSync(dist) ? walkHtml(dist) : []
 

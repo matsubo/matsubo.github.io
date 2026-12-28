@@ -1,5 +1,6 @@
 ---
 import SectionHeader from '@/components/SectionHeader.astro'
+import { jobs } from '@/data/profile'
 import { type Locale, useTranslations } from '../../i18n/utils'
 
 interface Props {
@@ -8,8 +9,6 @@ interface Props {
 
 const { lang } = Astro.props
 const t = useTranslations(lang)
-
-const jobs = ['minedia', 'metaps', 'bbt', 'gree'] as const
 ---
 
 <section class="py-20 md:py-24 px-4">

@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
+import { socials } from '@/data/profile'
 import { type Locale, useTranslations } from '../../i18n/utils'
 
 interface Props {
@@ -8,13 +9,6 @@ interface Props {
 
 const { lang } = Astro.props
 const t = useTranslations(lang)
-
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/matsubo', accent: false },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yukimatsukura/', accent: false },
-  { label: 'X', href: 'https://x.com/matsubokkuri', accent: false },
-  { label: 'Zenn', href: 'https://zenn.dev/matsubokkuri', accent: true },
-]
 
 const meta = [
   { k: 'LOCATION', v: 'Tokyo, JP' },
